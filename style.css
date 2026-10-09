@@ -740,6 +740,16 @@ a {
   object-fit: contain;
 }
 
+.brand-media--wide img {
+  width: min(78%, 260px);
+  height: auto;
+  max-height: 72%;
+}
+
+.project-media--portrait img {
+  object-position: center 58%;
+}
+
 .project-card:hover .project-media img {
   transform: scale(1.08);
   filter: saturate(1.08) contrast(1.03);
