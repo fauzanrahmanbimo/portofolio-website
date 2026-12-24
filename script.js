@@ -352,3 +352,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".achievement-gallery").forEach((gallery) => {
+    const track = gallery.querySelector(".achievement-track");
+    const buttons = Array.from(gallery.querySelectorAll(".achievement-slide"));
+    if (!track || !buttons.length) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sync = () => {
+      const current = Math.max(0, Math.min(buttons.length - 1, Math.round(track.scrollLeft / (track.clientWidth || 1))));
+      buttons.forEach((button, i) => {
+        button.classList.toggle("is-active", i === current);
+        button.setAttribute("aria-pressed", String(i === current));
+      });
+    };
+    buttons.forEach((button, index) => button.addEventListener("click", () => {
+      track.scrollTo({ left: index * track.clientWidth, behavior: reducedMotion ? "instant" : "smooth" });
+    }));
+    track.addEventListener("scroll", sync, { passive: true });
+    sync();
+  });
+});

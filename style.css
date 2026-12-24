@@ -1538,3 +1538,37 @@ a {
 @media (max-width: 760px) {
   .brand-logo { height: 32px; max-width: 108px; padding: 4px 8px; }
 }
+
+/* Featured achievement: two-slide publication */
+.featured-achievement { border-color: var(--primary-bg); }
+.achievement-gallery { background: var(--cream-soft); }
+.achievement-track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: thin; scrollbar-color: var(--primary-bg) var(--cream);
+}
+.achievement-track > a {
+  flex: 0 0 100%; min-width: 0; aspect-ratio: 4 / 3; scroll-snap-align: start;
+  display: grid; place-items: center; padding: 8px;
+}
+.achievement-track img { width: 100%; height: 100%; min-height: 0; object-fit: contain; display: block; }
+.achievement-controls { display: flex; align-items: center; gap: 8px; padding: 8px 14px 10px; }
+.achievement-controls span { margin-left: auto; color: var(--text-body); font-size: .74rem; font-weight: 700; }
+.achievement-slide {
+  border: 1px solid var(--border-soft); border-radius: 999px; width: 34px; height: 34px;
+  font: inherit; font-size: .85rem; font-weight: 800; color: var(--primary-dark); background: white; cursor: pointer;
+}
+.achievement-slide.is-active { background: var(--primary-bg); color: white; border-color: var(--primary-bg); }
+.achievement-slide:focus-visible, .achievement-track:focus-visible { outline: 2px solid var(--primary-dark); outline-offset: 2px; }
+.language-score-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; max-width: 1060px; }
+.language-score-media { display: block; aspect-ratio: auto; }
+.language-score-media img { width: 100%; height: auto; display: block; object-fit: contain; }
+.language-total { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+.language-total strong { font-size: clamp(2.5rem, 6vw, 4.2rem); color: var(--primary-dark); line-height: 1; }
+.language-total span { font-weight: 800; color: var(--text-dark); }
+.language-scores { margin: 0 0 18px; }
+.language-scores > div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--border-soft); font-size: .9rem; }
+.language-scores dd { font-weight: 900; color: var(--text-dark); }
+@media (max-width: 760px) {
+  .language-score-card { grid-template-columns: minmax(0, 1fr); }
+  .achievement-controls span { font-size: .7rem; }
+}
