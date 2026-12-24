@@ -161,71 +161,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 8. SLIDER SERTIFIKAT (geser / drag + tombol)
+  // 8. SLIDER SERTIFIKAT: native touch, scrollbar, keyboard and navigation.
+  // Never swallow click or wheel events from certificate links.
   const certTrack = document.querySelector(".cert-track");
   const certPrev = document.querySelector(".cert-prev");
   const certNext = document.querySelector(".cert-next");
+  const certLayoutToggle = document.querySelector(".cert-layout-toggle");
+  const certSlider = document.querySelector(".cert-slider");
 
   if (certTrack) {
-    const scrollAmount = () => Math.min(certTrack.clientWidth * 0.85, 360);
-    if (certPrev) {
-      certPrev.addEventListener("click", () => {
-        certTrack.scrollBy({ left: -scrollAmount(), behavior: "smooth" });
-      });
-    }
-    if (certNext) {
-      certNext.addEventListener("click", () => {
-        certTrack.scrollBy({ left: scrollAmount(), behavior: "smooth" });
-      });
-    }
-
-    // Drag-to-scroll
-    let isDown = false;
-    let startX = 0;
-    let startScroll = 0;
-    let moved = 0;
-
-    certTrack.addEventListener("pointerdown", (e) => {
-      isDown = true;
-      moved = 0;
-      startX = e.pageX;
-      startScroll = certTrack.scrollLeft;
-      certTrack.classList.add("dragging");
-    });
-    certTrack.addEventListener("pointermove", (e) => {
-      if (!isDown) return;
-      const delta = e.pageX - startX;
-      moved = Math.abs(delta);
-      certTrack.scrollLeft = startScroll - delta;
-    });
-    const endDrag = () => {
-      if (!isDown) return;
-      isDown = false;
-      certTrack.classList.remove("dragging");
+    const behavior = prefersReducedMotion ? "auto" : "smooth";
+    const scrollAmount = () => {
+      const card = certTrack.querySelector(".project-card");
+      if (!card) return certTrack.clientWidth;
+      return card.getBoundingClientRect().width + (parseFloat(getComputedStyle(certTrack).columnGap) || 0);
     };
-    window.addEventListener("pointerup", endDrag);
-    window.addEventListener("pointercancel", endDrag);
-
-    // Cegah klik link tak sengaja setelah drag jauh
-    certTrack.addEventListener("click", (e) => {
-      if (moved > 8) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    }, true);
-
-    // Scroll horizontal dengan roda mouse
-    certTrack.addEventListener("wheel", (e) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        certTrack.scrollLeft += e.deltaY;
-        e.preventDefault();
-      }
-    }, { passive: false });
+    const sync = () => {
+      if (certPrev) certPrev.disabled = certTrack.scrollLeft <= 2;
+      if (certNext) certNext.disabled = certTrack.scrollLeft + certTrack.clientWidth >= certTrack.scrollWidth - 2;
+    };
+    if (certPrev) certPrev.addEventListener("click", () => certTrack.scrollBy({ left: -scrollAmount(), behavior }));
+    if (certNext) certNext.addEventListener("click", () => certTrack.scrollBy({ left: scrollAmount(), behavior }));
+    certTrack.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync, { passive: true });
+    if (certLayoutToggle && certSlider) {
+      certLayoutToggle.addEventListener("click", () => {
+        const expanded = certSlider.classList.toggle("is-grid");
+        certTrack.classList.toggle("is-grid", expanded);
+        certLayoutToggle.setAttribute("aria-expanded", String(expanded));
+        certLayoutToggle.textContent = expanded ? "Tampilkan slider" : "Lihat semua";
+        if (!expanded) certTrack.scrollLeft = 0;
+        sync();
+      });
+    }
+    sync();
   }
 
   // 9. CARD TILT 3D
   const cards = document.querySelectorAll(".feature-card, .project-card, .stat-card");
   cards.forEach((card) => {
+    if (card.querySelector("[data-certificate-view]")) return;
     card.addEventListener("mousemove", (event) => {
       if (prefersReducedMotion || isTouchDevice || window.innerWidth <= 760) return;
       const rect = card.getBoundingClientRect();
@@ -243,6 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 10. MAGNETIC BUTTON + LINK
   const magneticItems = document.querySelectorAll(".btn, .text-link, .nav-menu a");
   magneticItems.forEach((item) => {
+    if (item.hasAttribute("data-certificate-view") || item.closest(".cert-track")) return;
     item.addEventListener("mousemove", (event) => {
       if (prefersReducedMotion || isTouchDevice || window.innerWidth <= 760) return;
       const rect = item.getBoundingClientRect();
@@ -371,5 +347,102 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
     track.addEventListener("scroll", sync, { passive: true });
     sync();
+  });
+});
+
+/* Accessible in-page certificate viewer with a real file URL fallback. */
+document.addEventListener("DOMContentLoaded", () => {
+  const viewer = document.getElementById("certificate-viewer");
+  if (!viewer || typeof viewer.showModal !== "function") return;
+  const title = viewer.querySelector("#certificate-viewer-title");
+  const stage = viewer.querySelector(".certificate-viewer-stage");
+  const image = viewer.querySelector(".certificate-viewer-image");
+  const status = viewer.querySelector(".certificate-viewer-status");
+  const zoom = viewer.querySelector(".certificate-viewer-zoom");
+  const original = viewer.querySelector(".certificate-viewer-original");
+  const download = viewer.querySelector(".certificate-viewer-download");
+  const close = viewer.querySelector(".certificate-viewer-close");
+  let trigger = null;
+  let currentURL = "";
+  let generation = 0;
+  function resetZoom() {
+    stage.classList.remove("is-zoomed");
+    image.style.removeProperty("width");
+    zoom.textContent = "Perbesar";
+    zoom.setAttribute("aria-pressed", "false");
+    stage.scrollTop = 0;
+    stage.scrollLeft = 0;
+  }
+  function setLoading() {
+    resetZoom();
+    status.hidden = false;
+    status.textContent = "Memuat sertifikat…";
+    image.hidden = true;
+    zoom.disabled = true;
+  }
+  const show = (link) => {
+    const url = link.href;
+    const card = link.closest(".project-card");
+    title.textContent = card?.querySelector("h3")?.textContent.trim() || "Sertifikat";
+    trigger = link;
+    currentURL = url;
+    original.href = url;
+    download.href = url;
+    setLoading();
+    const token = ++generation;
+    image.onload = () => {
+      if (token !== generation || image.src !== currentURL) return;
+      image.hidden = false;
+      status.hidden = true;
+      zoom.disabled = false;
+    };
+    image.onerror = () => {
+      if (token !== generation || image.src !== currentURL) return;
+      image.hidden = true;
+      status.hidden = false;
+      status.textContent = "Pratinjau tidak dapat dimuat. Gunakan Buka file asli atau Unduh.";
+      zoom.disabled = true;
+    };
+    image.alt = "Sertifikat: " + title.textContent;
+    viewer.showModal();
+    document.documentElement.classList.add("certificate-viewer-open");
+    image.src = url;
+    if (image.complete && image.naturalWidth) image.onload();
+  };
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest?.("a[data-certificate-view]");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    try { show(link); }
+    catch (_) { return; } // If the dialog cannot open, the ordinary link still works.
+    event.preventDefault();
+  });
+  zoom.addEventListener("click", () => {
+    if (zoom.disabled) return;
+    if (stage.classList.contains("is-zoomed")) {
+      resetZoom();
+      return;
+    }
+    const width = Math.max(image.naturalWidth, image.getBoundingClientRect().width * 1.75);
+    stage.classList.add("is-zoomed");
+    image.style.width = Math.ceil(width) + "px";
+    zoom.textContent = "Sesuaikan layar";
+    zoom.setAttribute("aria-pressed", "true");
+  });
+  close.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) {
+      const rect = viewer.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+    }
+  });
+  viewer.addEventListener("close", () => {
+    ++generation;
+    document.documentElement.classList.remove("certificate-viewer-open");
+    image.onload = null;
+    image.onerror = null;
+    image.removeAttribute("src");
+    currentURL = "";
+    resetZoom();
+    if (trigger?.isConnected) trigger.focus({ preventScroll: true });
   });
 });
