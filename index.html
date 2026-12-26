@@ -11,6 +11,64 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
 <link rel="stylesheet" href="style.css" />
+
+<style>
+/* Scoped additions: featured achievement and ASAH capstone. */
+#portfolio .featured-achievement {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
+  align-items: center;
+}
+#portfolio .featured-achievement .achievement-gallery { min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+#portfolio .featured-achievement .achievement-track > a { aspect-ratio: 5 / 4; }
+#portfolio .featured-achievement .project-body { padding: clamp(24px, 4vw, 48px); }
+#portfolio .featured-achievement h3 { font-size: clamp(1.65rem, 3vw, 2.55rem); line-height: 1.12; letter-spacing: -.045em; }
+.achievement-rank { display: flex; align-items: center; gap: 16px; margin: 0 0 20px; }
+.achievement-rank .rank-number { font: 400 clamp(4rem, 8vw, 6.8rem)/.85 var(--serif); color: var(--primary-bg); }
+.achievement-rank .rank-label { color: var(--text-dark); font-weight: 800; line-height: 1.35; }
+.achievement-rank .rank-label small { display: block; font-size: .82rem; font-weight: 700; color: var(--text-body); }
+.highlight-facts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 0 0 22px; }
+.highlight-facts div { padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: 14px; background: rgba(255,255,255,.55); }
+.highlight-facts dt { font-size: .76rem; color: var(--primary-dark); font-weight: 700; }
+.highlight-facts dd { margin: 4px 0 0; font-weight: 800; color: var(--text-dark); font-size: .9rem; }
+.capstone-card { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: stretch; }
+.capstone-card .project-body { padding: clamp(24px, 4vw, 44px); min-width: 0; }
+.capstone-card .project-body h3 { font-size: clamp(1.65rem,3vw,2.55rem); line-height: 1.12; }
+.capstone-card .project-body h4 { font-size: 1rem; margin: 0 0 10px; color: var(--text-dark); }
+.capstone-work { padding-left: 20px; margin: 0 0 18px; color: var(--text-body); line-height: 1.65; font-size: .94rem; }
+.capstone-work li + li { margin-top: 7px; }
+.capstone-visual { min-width: 0; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 18px; background: #231c19; color: #fff8ee; }
+.capstone-brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.capstone-brand strong { font-size: 1.35rem; letter-spacing: -.04em; }
+.capstone-brand span { font-size: .78rem; color: #ffd6b2; font-weight: 700; }
+.capstone-visual p { color: #e9dace; font-size: .88rem; margin: 0; }
+.capstone-flow { list-style: none; display: grid; gap: 10px; padding: 0; margin: 0; }
+.capstone-flow li { display: grid; gap: 3px; padding: 14px 16px; border: 1px solid #66534a; background: #312723; border-radius: 14px; }
+.capstone-flow li strong { color: #fffaf3; font-size: .91rem; }
+.capstone-flow li span { color: #e6d5c8; font-size: .8rem; line-height: 1.5; }
+.capstone-flow li + li::before { content: "↓"; color: #ffc795; font-size: .94rem; }
+.capstone-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.capstone-metrics div { padding: 13px; border-radius: 12px; background: #3b2c25; border: 1px solid #66534a; }
+.capstone-metrics strong { display: block; color: #ffd4aa; font-size: 1.25rem; }
+.capstone-metrics span { font-size: .75rem; color: #e9dace; }
+.capstone-tech { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 20px; }
+.capstone-tech span { border: 1px solid var(--border-soft); border-radius: 999px; padding: 6px 10px; font-weight: 700; font-size: .76rem; color: var(--primary-dark); background: rgba(255,255,255,.55); }
+.capstone-note { font-size: .8rem; line-height: 1.55; color: var(--text-body); }
+.capstone-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: auto; }
+.capstone-card .btn { text-align: center; width: auto; }
+.capstone-card .capstone-note { margin: 12px 0 0; }
+#roemah-craft, #huawei-achievement { scroll-margin-top: 100px; }
+@media (max-width: 760px) {
+  #portfolio .featured-achievement, .capstone-card { grid-template-columns: minmax(0,1fr); }
+  #portfolio .featured-achievement .achievement-track > a { aspect-ratio: 4 / 3; }
+  .capstone-card .capstone-visual { order: 2; }
+}
+@media (max-width: 460px) {
+  .highlight-facts { grid-template-columns: minmax(0,1fr); }
+  .capstone-links .btn { width: 100%; }
+}
+</style>
 </head>
 
 <body>
@@ -63,6 +121,7 @@
       <li><a href="#portfolio">Karya</a></li>
       <li><a href="#business">Bisnis</a></li>
       <li><a href="#certificates">Sertifikat</a></li>
+      <li><a href="#roemah-craft">Capstone</a></li>
       <li><a href="#contact" class="nav-cta">Kontak</a></li>
     </ul>
 
@@ -425,7 +484,7 @@
 
 
             <!-- HUAWEI ICT COMPETITION — NATIONAL THIRD PRIZE -->
-      <article class="project-card reveal-up featured-achievement">
+      <article id="huawei-achievement" class="project-card reveal-up featured-achievement" aria-labelledby="huawei-title">
         <div class="achievement-gallery" role="region" aria-label="Dua slide publikasi FPTI UPI">
           <div class="achievement-track" id="huawei-publication-slides" tabindex="0" aria-label="Geser untuk melihat dua slide publikasi">
             <a href="huawei-national-1.jpg" target="_blank" rel="noopener noreferrer" aria-label="Perbesar slide 1: Juara 3 Nasional">
@@ -442,9 +501,19 @@
           </div>
         </div>
         <div class="project-body">
-          <span class="project-tag">Juara 3 Nasional · Cloud Track</span>
-          <h3>Huawei ICT Competition 2026–2027</h3>
-          <p>Meraih <strong>Third Prize tingkat nasional</strong> pada kategori Cloud Track bersama Lucky Muhamad dan Farrel Fadhilah Kurnia. Tim lintas program studi UPI dibimbing oleh R. Deasy Mandasari, M.T. pada babak nasional yang berlangsung 20 November 2026.</p>
+          <span class="project-tag">Prestasi Unggulan · Tingkat Nasional</span>
+          <div class="achievement-rank">
+            <span class="rank-number" aria-hidden="true">03</span>
+            <span class="rank-label">Juara 3 Nasional<small>Third Prize · Cloud Track</small></span>
+          </div>
+          <h3 id="huawei-title">Huawei ICT Competition 2026–2027</h3>
+          <p>Mewakili Universitas Pendidikan Indonesia sebagai <strong>anggota tim kompetisi Cloud Track</strong> bersama Lucky Muhamad (Teknik Elektro) dan Farrel Fadhilah Kurnia (Sistem Telekomunikasi). Tim lintas program studi ini lolos Preliminary Round dan meraih Third Prize pada babak nasional.</p>
+          <dl class="highlight-facts">
+            <div><dt>Kategori</dt><dd>Cloud Track</dd></div>
+            <div><dt>Babak nasional</dt><dd>20 November 2026</dd></div>
+            <div><dt>Peran saya</dt><dd>Kompetitor · Tim UPI</dd></div>
+            <div><dt>Dosen pembimbing</dt><dd>R. Deasy Mandasari, M.T.</dd></div>
+          </dl>
           <div class="cert-links">
             <a href="https://www.instagram.com/p/DhUR0ddGC5K/?img_index=2" target="_blank" rel="noopener noreferrer" class="text-link">Lihat Publikasi Resmi</a>
           </div>
@@ -2465,6 +2534,60 @@
 
 </section>
 
+
+
+
+<!-- =========================================================
+     CAPSTONE ASAH — ROEMAH CRAFT
+========================================================= -->
+<section id="roemah-craft" class="content-section portfolio-section" aria-labelledby="capstone-title">
+  <div class="container">
+    <div class="section-heading reveal-up">
+      <p class="section-kicker">Capstone Project · Program ASAH 2026</p>
+      <h2 id="capstone-title" class="wrap-2">Roemah <em>Craft</em></h2>
+    </div>
+    <article class="project-card capstone-card reveal-up">
+      <div class="capstone-visual" aria-label="Ilustrasi alur asisten AI Roemah Craft">
+        <div class="capstone-brand">
+          <strong>Roemah Craft</strong>
+          <span>Next-Gen AI · A26-CS157</span>
+        </div>
+        <p>Alur Asisten AI — ilustrasi proses, bukan tampilan aplikasi asli.</p>
+        <ol class="capstone-flow">
+          <li><strong>01 · Pesan pelanggan</strong><span>Contoh: pertanyaan produk, pemesanan, atau keluhan.</span></li>
+          <li><strong>02 · Klasifikasi intent &amp; sentimen</strong><span>Naive Bayes mengarahkan permintaan ke jalur yang sesuai; sentimen membantu pengelompokan keluhan.</span></li>
+          <li><strong>03 · Pencarian katalog &amp; FAQ</strong><span>Embedding multilingual E5 dan FAISS mengambil rujukan yang relevan.</span></li>
+          <li><strong>04 · Respons &amp; tindak lanjut</strong><span>Gen AI menyusun jawaban berbasis rujukan; saat layanan gagal, sistem menyediakan fallback. Keluhan diarahkan ke inbox pemilik.</span></li>
+        </ol>
+        <div class="capstone-metrics">
+          <div><strong>108/108</strong><span>Skenario regresi lokal</span></div>
+          <div><strong>12/12</strong><span>Penolakan kueri luar konteks</span></div>
+        </div>
+        <p>Pengujian menggunakan data dan pesan simulasi; bukan hasil pengukuran pada pelanggan nyata.</p>
+      </div>
+      <div class="project-body">
+        <span class="project-tag">Next-Gen AI Engineer · Gen AI Track</span>
+        <h3>Roemah Craft — Sistem Internal Toko Bunga</h3>
+        <p>Aplikasi web kolaboratif untuk membantu pengelolaan stok, transaksi, ringkasan keuangan, analitik, dan komunikasi pelanggan pada Roemah Craft di Bekasi. Dikembangkan sebagai capstone Program ASAH oleh tim lintas jalur Gen AI, Full Stack, dan Data Science.</p>
+        <h4>Peran &amp; kontribusi saya</h4>
+        <ul class="capstone-work">
+          <li>Mengembangkan klasifikasi intent dan sentimen pesan pelanggan dengan Naive Bayes, termasuk adaptasi konteks dari dataset tim Data Science.</li>
+          <li>Membangun pencarian semantik katalog dan FAQ (RAG) menggunakan multilingual E5 dan FAISS.</li>
+          <li>Mengintegrasikan layanan FastAPI dan provider generatif, jawaban berbasis rujukan, fallback, serta pengujian regresi dan kueri luar konteks.</li>
+          <li>Berkolaborasi dalam integrasi Asisten AI ke aplikasi web bersama tim Full Stack dan Data Science.</li>
+        </ul>
+        <div class="capstone-tech" aria-label="Teknologi kontribusi Gen AI">
+          <span>Python</span><span>FastAPI</span><span>Naive Bayes</span><span>E5</span><span>FAISS</span><span>RAG</span><span>Gemini</span>
+        </div>
+        <div class="capstone-links">
+          <a class="btn btn-primary" href="https://roemahcraft.vercel.app/" target="_blank" rel="noopener noreferrer">Buka Aplikasi ↗</a>
+          <a class="text-link" href="#program-asah">Lihat Program ASAH</a>
+        </div>
+        <p class="capstone-note">Aplikasi operasional internal membutuhkan akun yang diberikan pemilik toko. Fitur AI di atas menjelaskan kontribusi pengembangan dan pengujian lokal; tidak menjamin ketersediaan layanan AI produksi saat ini.</p>
+      </div>
+    </article>
+  </div>
+</section>
 
 
 <!-- =========================================================
